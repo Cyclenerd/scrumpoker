@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -84,6 +85,7 @@ func NewStoreEngine(dir string) (*StoreEngine, error) {
 }
 
 // bootstrap loads all JSON room snapshots from disk into memory and normalizes their structure.
+// A single corrupt or unreadable snapshot is logged and skipped so it cannot prevent startup.
 func (s *StoreEngine) bootstrap() error {
 	entries, err := os.ReadDir(s.baseDir)
 	if err != nil {
@@ -107,12 +109,14 @@ func (s *StoreEngine) bootstrap() error {
 			if os.IsNotExist(err) {
 				continue
 			}
-			return fmt.Errorf("read %s: %w", statePath, err)
+			log.Printf("Skipping room snapshot %s: %v", statePath, err)
+			continue
 		}
 
 		var room RoomState
 		if err := json.Unmarshal(data, &room); err != nil {
-			return fmt.Errorf("decode %s: %w", statePath, err)
+			log.Printf("Skipping corrupt room snapshot %s: %v", statePath, err)
+			continue
 		}
 
 		if room.ID == "" {
