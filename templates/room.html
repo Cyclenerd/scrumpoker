@@ -224,6 +224,16 @@
             };
         }
 
+        // escapeHtml makes untrusted strings (e.g. player names) safe for innerHTML insertion.
+        function escapeHtml(text) {
+            return String(text ?? '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+        }
+
         // serializePlayers returns an easy-to-work-with array so later UI functions can stay simple.
         function serializePlayers(playersObj) {
             return Object.keys(playersObj || {})
@@ -252,7 +262,7 @@
                 if (hasVoted && isRevealed && player.vote) {
                     badge = `<span class="badge bg-primary rounded-pill">${player.vote}</span>`;
                 }
-                let name = player.name;
+                let name = escapeHtml(player.name);
                 if (player.isGameMaster) {
                     name += ` <span class="badge text-bg-warning">Dealer</span>`;
                 }
@@ -370,7 +380,7 @@
                 <tr>
                     <th class="fw-bold">${value}</th>
                     <td>${players.length}</td>
-                    <td>${players.join(', ')}</td>
+                    <td>${players.map(escapeHtml).join(', ')}</td>
                 </tr>
             `).join('');
         }
