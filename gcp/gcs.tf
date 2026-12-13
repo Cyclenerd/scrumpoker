@@ -1,8 +1,8 @@
-# https://github.com/GoogleCloudPlatform/cloud-foundation-fabric/blob/v52.0.0/modules/gcs/README.md
+# https://github.com/GoogleCloudPlatform/cloud-foundation-fabric/blob/v60.0.0/modules/gcs/README.md
 
 # GCS bucket for storing Terraform state
 module "gcs-scrumpoker-iac" {
-  source        = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/gcs?ref=v52.0.0"
+  source        = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/gcs?ref=v60.0.0"
   project_id    = module.project.project_id
   prefix        = module.project.project_id
   name          = "sp-iac-${local.region_shortnames[var.region]}"
@@ -23,7 +23,7 @@ module "gcs-scrumpoker-iac" {
 
 # GCS bucket for Cloud Build source staging
 module "gcs-scrumpoker-cloud-build" {
-  source        = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/gcs?ref=v52.0.0"
+  source        = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/gcs?ref=v60.0.0"
   project_id    = module.project.project_id
   prefix        = module.project.project_id
   name          = "sp-build-${local.region_shortnames[var.region]}"
@@ -53,7 +53,7 @@ module "gcs-scrumpoker-cloud-build" {
 
 # GCS bucket for storing the JSON files
 module "gcs-scrumpoker-database" {
-  source        = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/gcs?ref=v52.0.0"
+  source        = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/gcs?ref=v60.0.0"
   project_id    = module.project.project_id
   prefix        = module.project.project_id
   name          = "sp-db-${local.region_shortnames[var.region]}"
