@@ -1,7 +1,7 @@
 # Artifact Registry for storing the Scrum Poker container image
 # https://github.com/GoogleCloudPlatform/cloud-foundation-fabric/blob/v60.0.0/modules/artifact-registry/README.md
 module "artifact-registry-container" {
-  source                 = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/artifact-registry?ref=v60.0.0"
+  source                 = "git::https://github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/artifact-registry?ref=v61.0.0"
   project_id             = module.project.project_id
   location               = var.region
   name                   = "container-scrumpoker"
